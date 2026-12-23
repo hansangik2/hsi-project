@@ -1,0 +1,7 @@
+target/
+.git/
+.settings/
+.idea/
+.vscode/
+README-local-backup.txt
+*.log
