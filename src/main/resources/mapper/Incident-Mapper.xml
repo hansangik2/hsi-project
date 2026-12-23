@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.or.ddit.mapper.IncidentMapper">
+
+    <!-- 운영문의 전체 조회 -->
+    <select id="selectList"
+            resultType="kr.or.ddit.vo.IncidentVO">
+        SELECT ID, TITLE, CONTENT, STATUS
+        FROM INCIDENT
+        ORDER BY ID DESC
+    </select>
+    
+    <!-- 운영문의 등록 -->
+<insert id="insert"
+        parameterType="kr.or.ddit.vo.IncidentVO"
+        useGeneratedKeys="true"
+        keyProperty="id"
+        keyColumn="ID">
+
+    INSERT INTO INCIDENT (TITLE, CONTENT, STATUS)
+    VALUES (#{title}, #{content}, 'WAIT')
+
+</insert>
+
+<!-- 문의번호로 상세 조회 -->
+<select id="selectById"
+        resultType="kr.or.ddit.vo.IncidentVO">
+
+    SELECT ID, TITLE, CONTENT, STATUS
+    FROM INCIDENT
+    WHERE ID = #{id}
+
+</select>
+
+<!-- U: WAIT 상태일 때만 내용 수정 -->
+<update id="updateIfWaiting">
+    UPDATE INCIDENT
+    SET TITLE = #{title},
+        CONTENT = #{content}
+    WHERE ID = #{id}
+      AND STATUS = 'WAIT'
+</update>
+
+<!-- 처리 완료: WAIT → DONE -->
+<update id="completeIfWaiting">
+    UPDATE INCIDENT
+    SET STATUS = 'DONE'
+    WHERE ID = #{id}
+      AND STATUS = 'WAIT'
+</update>
+
+<!-- 논리삭제: 실제 삭제하지 않고 취소 상태로 변경 -->
+<update id="cancelIfWaiting">
+    UPDATE INCIDENT
+    SET STATUS = 'CANCELLED'
+    WHERE ID = #{id}
+      AND STATUS = 'WAIT'
+</update>
+
+</mapper>
