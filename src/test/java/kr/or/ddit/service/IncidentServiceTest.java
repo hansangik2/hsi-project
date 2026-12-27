@@ -10,12 +10,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.test.context.ActiveProfiles;
 
 import kr.or.ddit.dto.IncidentRequest;
 import kr.or.ddit.vo.IncidentVO;
 
 // Spring Boot와 실제 DB를 사용하는 통합 테스트
 @SpringBootTest
+@ActiveProfiles("test") // JUnit 실행 시 테스트 전용 설정 사용
 @Transactional
 public class IncidentServiceTest {
 

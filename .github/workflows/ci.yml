@@ -1,0 +1,36 @@
+
+name: Java CI
+
+# main에 코드를 올리거나 PR을 생성하면 실행
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 소스코드를 읽는 권한만 부여
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # GitHub 저장소 코드 가져오기
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # 프로젝트와 동일하게 Java 21 사용
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Maven 빌드 및 JUnit 테스트
+      - name: Run Maven tests
+        run: mvn -B clean test
